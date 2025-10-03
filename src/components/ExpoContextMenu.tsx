@@ -430,9 +430,16 @@ export const ExpoContextMenu: React.FC<ContextMenuProps> = ({
                   {typeof renderMenu === 'function'
                     ? renderMenu()
                     : menuItems?.map((item, index) => {
+                        const { onPress: _onPress, ...rest } = item;
                         return (
                           <Fragment key={item.title + index}>
-                            <ExpoContextMenuItem {...item} />
+                            <ExpoContextMenuItem
+                              {...rest}
+                              onPress={() => {
+                                _onPress?.();
+                                hideMenu();
+                              }}
+                            />
                             {index !== menuItems.length - 1 && (
                               <View
                                 style={{
